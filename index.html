@@ -37,7 +37,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:6px;pa
 <section class="screen on" id="s1">
   <div class="card">
     <h1>숨은그림 찾기</h1>
-    <p class="sub">그림 속의 알코올젤 5개를 가장 빨리 찾아보세요.</p>
+    <p class="sub">그림 속의 손소독제를 찾아주세요.</p>
     <label for="dept">소속 부서(오타주의!)</label>
     <input id="dept" maxlength="30" autocomplete="organization" placeholder="예: 직원관리 Unit">
     <label for="name">이름(오타주의!)</label>
@@ -50,7 +50,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:6px;pa
 <section class="screen" id="s2">
   <div class="card center">
     <h1>준비되셨나요?</h1>
-    <p class="sub">시작 버튼을 누르면 시간이 흐릅니다.<br>그림에서 손소독제 5개를 찾아 클릭(터치)하세요.</p>
+    <p class="sub">시작 버튼을 누르면 시간이 흐릅니다.<br>그림에서 손소독제를 모두 찾아 클릭(터치)하세요.</p>
     <div class="chips" id="previewChips" style="justify-content:center"></div>
     <button id="start">게임 시작</button>
   </div>
@@ -82,11 +82,11 @@ const CONFIG = {
   PENALTY_MS: 1000,
   // x, y: 이미지 가로·세로 대비 중심 위치(%), r: 정답 판정 반경(이미지 가로 대비 %)
   TARGETS: [
-    { name: "체어옆소독제", x: 7,  y: 38, r: 4 },
-    { name: "벽걸이소독제", x: 68, y: 52, r: 4 },
-    { name: "어디어디소독제", x: 87, y: 41, r: 4 },
-    { name: "저기있는소독제", x: 90, y: 25, r: 4 },
-    { name: "찾기어려운소독제", x: 30, y: 91, r: 4 }
+    { name: "싱크옆소독제", x: 7,  y: 38, r: 4 },
+    { name: "치과기구 옆 소독제", x: 68, y: 52, r: 4 },
+    { name: "카트위소독제", x: 87, y: 41, r: 4 },
+    { name: "벽부착소독제", x: 90, y: 25, r: 4 },
+    { name: "작업대위소독제", x: 30, y: 91, r: 4 }
   ]
 };
 
