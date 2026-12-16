@@ -36,8 +36,8 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:6px;pa
 <body>
 <section class="screen on" id="s1">
   <div class="card">
-    <h1>숨은그림 찾기</h1>
-    <p class="sub">그림 속의 손소독제를 찾아주세요.</p>
+    <h1>감염관리 안전문화 찾기</h1>
+    <p class="sub">그림 속의 손위생을 돕는 요소들를 찾아주세요.</p>
     <label for="dept">소속 부서(오타주의!)</label>
     <input id="dept" maxlength="30" autocomplete="organization" placeholder="예: 직원관리 Unit">
     <label for="name">이름(오타주의!)</label>
@@ -50,7 +50,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:6px;pa
 <section class="screen" id="s2">
   <div class="card center">
     <h1>준비되셨나요?</h1>
-    <p class="sub">시작 버튼을 누르면 시간이 흐릅니다.<br>그림에서 손소독제를 모두 찾아 클릭(터치)하세요.</p>
+    <p class="sub">시작 버튼을 누르면 시간이 흐릅니다.<br>그림에서 손위생을 돕는 요소들을 모두 찾아 클릭(터치)하세요.</p>
     <div class="chips" id="previewChips" style="justify-content:center"></div>
     <button id="start">게임 시작</button>
   </div>
@@ -59,10 +59,10 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:6px;pa
 <section class="screen" id="s3">
   <div class="bar">
     <span class="timer" id="timer">00:00.0</span>
-    <span class="count">찾은 개수 <b id="found">0</b> / 5</span>
+    <span class="count">찾은 개수 <b id="found">0</b> / 6</span>
   </div>
   <div class="chips" id="chips"></div>
-  <div class="stage" id="stage"><img id="pic" src="hidden.png" alt="숨은그림찾기 이미지" draggable="false"></div>
+  <div class="stage" id="stage"><img id="pic" src="hidden.png" alt="이미지" draggable="false"></div>
 </section>
 
 <section class="screen" id="s4">
@@ -81,13 +81,14 @@ const CONFIG = {
   ENDPOINT: "https://script.google.com/macros/s/AKfycbzNsabSzWgwRJWWYOj1fi5Kx1Jn4jhGs8Jy2SMkoNPEXeyGlE3G5cje7V0BcIsUiYf1PQ/exec",
   PENALTY_MS: 1000,
   // x, y: 이미지 가로·세로 대비 중심 위치(%), r: 정답 판정 반경(이미지 가로 대비 %)
-  TARGETS: [
-    { name: "싱크옆소독제", x: 7,  y: 38, r: 4 },
-    { name: "치과기구 옆 소독제", x: 68, y: 52, r: 4 },
-    { name: "카트위소독제", x: 87, y: 41, r: 4 },
-    { name: "벽부착소독제", x: 90, y: 25, r: 4 },
-    { name: "작업대위소독제", x: 30, y: 91, r: 4 }
-  ]
+TARGETS: [
+  { name: "벽부착 소독제",     x: 31.6, y: 26.1, r: 5 },
+  { name: "컴퓨터 옆 소독제",  x: 6.2,  y: 54.9, r: 5 },
+  { name: "싱크대 소독제",     x: 17.6, y: 82.6, r: 6 },
+  { name: "치위생사 옆 소독제", x: 79.7, y: 30.3, r: 5 },
+  { name: "보호자 눈",         x: 16.7, y: 14.9, r: 4 },
+  { name: "치위생사 눈",       x: 87.9, y: 18.9, r: 5 }
+]
 };
 
 const $ = id => document.getElementById(id);
@@ -211,7 +212,7 @@ function finish() {
 async function submit(record) {
   const status = $("status");
   if (!CONFIG.ENDPOINT || CONFIG.ENDPOINT.startsWith("여기에_")) {
-    status.textContent = "기록 제출 주소가 설정되지 않았습니다. 담당자에게 문의해주세요.";
+    status.textContent = "기록 제출 주소가 설정되지 않았습니다. 담당자(감염관리팀 이정영)에게 문의해주세요.";
     return;
   }
   try {
@@ -223,7 +224,7 @@ async function submit(record) {
     });
     status.textContent = "기록 제출 요청이 완료되었습니다. 참여해주셔서 감사합니다!";
   } catch (error) {
-    status.textContent = "제출에 실패했습니다. 네트워크를 확인하고 담당자에게 알려주세요.";
+    status.textContent = "제출에 실패했습니다. 네트워크를 확인하고 담당자(감염관리팀 이정영)에게 알려주세요.";
   }
 }
 </script>
