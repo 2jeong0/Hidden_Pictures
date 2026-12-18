@@ -40,11 +40,11 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:6px;pa
     <h1>감염관리 안전문화 찾기</h1>
     <p class="sub">그림 속의 손위생을 돕는 요소들을 찾아주세요.</p>
     <label for="dept">소속 부서(오타주의!)</label>
-    <input id="dept" maxlength="30" autocomplete="organization" placeholder="예: 직원관리 Unit">
+    <input id="dept" maxlength="30" autocomplete="off" placeholder="예: 직원관리 Unit">
     <label for="name">이름(오타주의!)</label>
-    <input id="name" maxlength="20" autocomplete="name" placeholder="예: 홍길동">
+    <input id="name" maxlength="20" autocomplete="off" placeholder="예: 홍길동">
     <label for="phone">연락처</label>
-    <input id="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="tel" placeholder="예: 010-1234-5678">
+    <input id="phone" type="tel" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="예: 010-1234-5678">
     <p class="note">*기프티콘 전송을 위한 연락처 수집입니다. 정보는 이벤트 종료 후 즉시 파기예정입니다.</p>
     <p class="err" id="err1" aria-live="polite"></p>
     <button id="next">다음</button>
@@ -74,8 +74,7 @@ button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:6px;pa
     <h1>완료!</h1>
     <p class="sub" id="who"></p>
     <div class="big" id="final"></div>
-    <p class="sub" id="status" aria-live="polite">기록을 제출하는 중입니다…</p>
-    <button id="again">다음 참가자</button>
+    <p class="sub" id="status" aria-live="polite">제출 중입니다…</p>
   </div>
 </section>
 
@@ -124,6 +123,15 @@ function updateTimer() {
   $("timer").textContent = formatTime(performance.now() - startTime);
   animationFrame = requestAnimationFrame(updateTimer);
 }
+
+/* 새로고침·재접속 시 이전 참가자의 입력값이 남지 않도록 비움 */
+function clearInputs() {
+  $("dept").value = "";
+  $("name").value = "";
+  $("phone").value = "";
+}
+clearInputs();
+window.addEventListener("pageshow", clearInputs);
 
 pic.src = CONFIG.IMAGE;
 pic.addEventListener("error", () => {
@@ -216,7 +224,7 @@ function finish() {
   $("timer").textContent = formatTime(elapsed);
   $("who").textContent = `${player.dept} · ${player.name}`;
   $("final").textContent = formatTime(total);
-  $("status").textContent = "기록을 제출하는 중입니다…";
+  $("status").textContent = "제출 중입니다…";
   show("s4");
   submit({
     dept: player.dept,
@@ -227,16 +235,6 @@ function finish() {
     misses
   });
 }
-
-/* 다음 참가자: 이전 사람의 입력값을 모두 지우고 첫 화면으로 */
-$("again").addEventListener("click", () => {
-  $("dept").value = "";
-  $("name").value = "";
-  $("phone").value = "";
-  $("err1").textContent = "";
-  player = {};
-  show("s1");
-});
 
 async function submit(record) {
   const status = $("status");
@@ -251,7 +249,7 @@ async function submit(record) {
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify(record)
     });
-    status.textContent = "기록 제출 요청이 완료되었습니다. 참여해주셔서 감사합니다!";
+    status.textContent = "제출 완료되었습니다. 참여해주셔서 감사합니다!";
   } catch (error) {
     status.textContent = "제출에 실패했습니다. 네트워크를 확인하고 담당자(감염관리팀 이정영)에게 알려주세요.";
   }
